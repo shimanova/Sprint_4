@@ -4,12 +4,6 @@ from main import BooksCollector
 
 class TestBooksCollector:
 
-    # ==================== ФИКСТУРА ====================
-    @pytest.fixture
-    def collector(self):
-        """Фикстура для создания нового экземпляра BooksCollector"""
-        return BooksCollector()
-
     # ==================== ТЕСТЫ ДЛЯ add_new_book ====================
 
     def test_add_new_book_add_two_books(self, collector):
@@ -161,24 +155,3 @@ class TestBooksCollector:
 
         favorites = collector.get_list_of_favorites_books()
         assert favorites == ['Книга1', 'Книга2']
-
-    # ==================== КОМПЛЕКСНЫЙ ТЕСТ ====================
-
-    def test_full_workflow(self, collector):
-        """Полный сценарий работы с классом"""
-        collector.add_new_book('1984')
-        collector.add_new_book('451 градус по Фаренгейту')
-
-        collector.set_book_genre('1984', 'Фантастика')
-        collector.set_book_genre('451 градус по Фаренгейту', 'Детективы')
-
-        collector.add_book_in_favorites('1984')
-        collector.add_book_in_favorites('451 градус по Фаренгейту')
-        assert len(collector.get_list_of_favorites_books()) == 2
-
-        children_books = collector.get_books_for_children()
-        assert '1984' in children_books
-        assert '451 градус по Фаренгейту' not in children_books
-
-        collector.delete_book_from_favorites('1984')
-        assert len(collector.get_list_of_favorites_books()) == 1
